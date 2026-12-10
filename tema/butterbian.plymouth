@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Butterbian
+Description=Logo dorado de Butterbian con una barra que se llena
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/butterbian
+ScriptFile=/usr/share/plymouth/themes/butterbian/butterbian.script
