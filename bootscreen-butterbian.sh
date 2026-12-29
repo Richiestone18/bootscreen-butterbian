@@ -10,7 +10,7 @@
 # Repo: https://github.com/Richiestone18/bootscreen-butterbian
 set -euo pipefail
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 NOMBRE="bootscreen-butterbian"
 TEMA="butterbian"
 TEMA_DIR="/usr/share/plymouth/themes/$TEMA"
@@ -26,10 +26,10 @@ ARCHIVOS="butterbian.plymouth butterbian.script logo.png fondo.png bar-bg.png ba
 declare -A HASH=(
     [butterbian.plymouth]="b68eba5fd70b72a31b2c383a7af47e3948feec1e305dcacd10532d0b045b53ae"
     [butterbian.script]="a99aa6abc5560daaa925d4ac5fec13afbfde39665c28f11974d291114c79ea39"
-    [logo.png]="fce11d3de8cae943558e9f349f1462ac5e250a994579b8980c270115d280e36f"
-    [fondo.png]="156561269536cc8d07f5850f12aba33a16d53bb7adb5fb910b50e46d23ee6a8b"
-    [bar-bg.png]="98db7dc844fd444912f7d4de3164a352e8005ffe91dd3de6afa37212c435c1c6"
-    [bar-fill.png]="4e313e90de6d5b2d6cee6bac6ada10dded881b6e6e48b6b7f99c03bf22549ad2"
+    [logo.png]="893877f6650ddaca1d6abf4c147b997f0763c6361828494ad80da620f1cd9962"
+    [fondo.png]="c90d945fcfdbdd5c8f693a4af80ea4aaa85a73e97740abcaca079f993ca35a2a"
+    [bar-bg.png]="b954eec8f6761b4ad19e516b21b29112110f4a0b54a0b24dd15ddeeb8dbb328c"
+    [bar-fill.png]="b5031c7f6fedca8a8382f623ff5a2b81b4e0ac65faa659d0b6b77970cfec037a"
 )
 
 trap 'echo "ERROR: falló en la línea $LINENO" >&2' ERR

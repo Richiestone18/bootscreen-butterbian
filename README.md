@@ -102,11 +102,21 @@ curl -fsSL https://butterbian.org/logo.png -o logo-oficial.png
 ```
 
 ```bash
-magick logo-oficial.png -flop -fuzz 0 -fill "#d4a24c" -opaque "#1c1c1c" -fuzz 0 -fill "#222b2b" -opaque "#ffffff" logo.png
+python3 refacer-logo.py logo-oficial.png logo.png
 ```
 
-El `-flop` no es opcional: el PNG del sitio viene espejado y sin voltearlo la «b»
-se ve como una «d».
+`refacer-logo.py` está en `tema/`. Hace el flop (el PNG del sitio viene espejado y sin
+voltearlo la «b» se ve como una «d») y mapea por luminancia cada pixel opaco a una
+mezcla entre el dorado `#d4a24c` y el oscuro `#222b2b`: el antialias del borde queda
+entre los dos colores.
+
+NO usar `magick ... -opaque "#1c1c1c" ... -opaque "#ffffff"` con `-fuzz 0`: solo
+cambia los 3 colores exactos y deja los ~1100 colores del antialias del borde
+(blancos, cremas, rosados) — en la pantalla se ven como puntos blancos en el contorno.
+
+Los PNG del tema van en 8 bits (PNG24 o PNg32 de 8-bit): el fondo en 16-bit y los
+colormap se decodifican raro en Plymouth (puntos blancos en el fondo). Comprobar con
+`file tema/*.png`.
 
 ## Problemas comunes
 
